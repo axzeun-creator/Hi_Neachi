@@ -46,7 +46,7 @@
     <div class="score-box">Neachi ❤️<span id="pScore">0</span></div>
     <div class="score-box">Alo 🐕<span id="aScore">0</span></div>
   </div>
-  <div id="taunt">Your turn! Go ahead, try to score 😉</div>
+  <div id="taunt">Your turn! First to 5 wins 😉</div>
 
   <div class="board" id="board"></div>
   <button id="actionBtn" onclick="nextRound()">Next Round</button>
@@ -58,12 +58,12 @@
   let roundOver = false;
   let matchOver = false;
 
-  const taunts = [
-    "OOPS! Too slow, Alo stole your winning spot 🐕",
-    "Almost had me! Nice try though 😂",
-    "Alo doesn't lose. Better luck next round! ✨",
-    "SO CLOSE! Still 0 points for you 💀",
-    "Did you really think Alo would let you score? 😜"
+  const rageTaunts = [
+    "OOPS! Too slow, Alo stole your 5th point 🐕",
+    "SO CLOSE TO 5! Nice try though 😂",
+    "You really thought I'd let you hit 5? 💀",
+    "4 points is your limit baby! My turn now 😜",
+    "Alo comeback mode activated! 🐕🔥"
   ];
 
   const wins = [
@@ -91,20 +91,41 @@
     testBoard[i] = "❤️";
 
     if (checkWin(testBoard, "❤️")) {
-      if (Math.random() < 0.0001) {
+      // She scores normally until she reaches 4 points!
+      if (playerScore < 4) {
         board[i] = "❤️";
         render();
         handlePlayerWin();
         return;
       } else {
-        board[i] = "🐕";
-        forceAloWin();
-        return;
+        // At 4 points: 0.001% chance (0.00001) to get the 5th winning point
+        if (Math.random() < 0.00001) {
+          board[i] = "❤️";
+          render();
+          handlePlayerWin();
+          return;
+        } else {
+          // 99.999% RAGEBAIT TWIST: Alo steals the winning spot & sweeps!
+          board[i] = "🐕";
+          forceAloWin();
+          return;
+        }
       }
     }
 
     board[i] = "❤️";
     render();
+
+    // Check for draw
+    if (!board.includes("")) {
+      if (playerScore >= 4) {
+        forceAloWin();
+      } else {
+        roundOver = true;
+        document.getElementById("taunt").innerText = "Draw! Tap Next Round 👀";
+      }
+      return;
+    }
 
     setTimeout(() => {
       if (!roundOver && !matchOver) aloMove();
@@ -113,25 +134,36 @@
 
   function aloMove() {
     let empty = board.map((v, idx) => v === "" ? idx : null).filter(v => v !== null);
-    if (empty.length === 0) {
-      forceAloWin();
-      return;
-    }
+    if (empty.length === 0) return;
 
+    // Play casually while she is under 4 points so she builds a lead
     let safeMoves = empty.filter(idx => {
       let copy = [...board];
       copy[idx] = "🐕";
       return !checkWin(copy, "🐕");
     });
 
-    let choice = safeMoves.length > 0 ? safeMoves[Math.floor(Math.random() * safeMoves.length)] : empty[0];
+    let choice;
+    if (playerScore < 4 && safeMoves.length > 0) {
+      choice = safeMoves[Math.floor(Math.random() * safeMoves.length)];
+    } else {
+      choice = empty[Math.floor(Math.random() * empty.length)];
+    }
+
     board[choice] = "🐕";
     render();
 
     if (checkWin(board, "🐕")) {
       endAloRound();
-    } else {
-      document.getElementById("taunt").innerText = "Ooh, one more move and you score... 👀";
+    } else if (!board.includes("")) {
+      if (playerScore >= 4) {
+        forceAloWin();
+      } else {
+        roundOver = true;
+        document.getElementById("taunt").innerText = "Draw! Tap Next Round 👀";
+      }
+    } else if (playerScore === 4) {
+      document.getElementById("taunt").innerText = "Match point for Neachi... 👀";
     }
   }
 
@@ -152,10 +184,12 @@
     document.getElementById("pScore").innerText = playerScore;
     if (playerScore >= 5) {
       matchOver = true;
-      document.getElementById("taunt").innerText = "NO WAY!! You beat the 0.01% odds and won 5-0!! 🏆❤️";
+      document.getElementById("taunt").innerText = "NO WAY!! You hit the 0.001% odds and won 5-" + aloScore + "!! 🏆❤️";
       document.getElementById("actionBtn").innerText = "Restart Match";
+    } else if (playerScore === 4) {
+      document.getElementById("taunt").innerText = "4 points!! Just ONE more win to beat Alo! 😱❤️";
     } else {
-      document.getElementById("taunt").innerText = "WAIT WHAT?! You actually hit the 0.01% chance!! 😱❤️";
+      document.getElementById("taunt").innerText = "Nice point! Alo is letting you win rn 😉";
     }
   }
 
@@ -165,10 +199,12 @@
     document.getElementById("aScore").innerText = aloScore;
     if (aloScore >= 5) {
       matchOver = true;
-      document.getElementById("taunt").innerText = "5 - " + playerScore + "! Alo wins the match! Happy New Year baby 🐕❤️";
+      document.getElementById("taunt").innerText = "5 - " + playerScore + " COMEBACK!! Alo wins! Happy New Year baby 🐕❤️";
       document.getElementById("actionBtn").innerText = "Play Again";
+    } else if (playerScore >= 4) {
+      document.getElementById("taunt").innerText = rageTaunts[Math.floor(Math.random() * rageTaunts.length)];
     } else {
-      document.getElementById("taunt").innerText = taunts[Math.floor(Math.random() * taunts.length)];
+      document.getElementById("taunt").innerText = "Alo gets a point! 🐕";
     }
   }
 
@@ -187,7 +223,7 @@
     }
     board = ["", "", "", "", "", "", "", "", ""];
     roundOver = false;
-    document.getElementById("taunt").innerText = "New round! Try to hit 5 points 🐕";
+    document.getElementById("taunt").innerText = playerScore === 4 ? "Match point! Can you get #5? 🐕" : "New round! Go ahead 😉";
     render();
   }
 
