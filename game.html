@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beat Alo 😈</title>
+<title>Beat Alo 🐕</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
   body {
@@ -11,10 +11,11 @@
     min-height: 100vh; background: #1a1a2e; color: #fff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 20px;
   }
-  h1 { font-size: 1.5rem; margin-bottom: 10px; color: #ff6b6b; }
+  h1 { font-size: 1.5rem; margin-bottom: 6px; color: #ff6b6b; }
+  .subtitle { font-size: 0.85rem; color: #aaa; margin-bottom: 14px; }
   .scoreboard {
     display: flex; gap: 30px; background: rgba(255,255,255,0.08);
-    padding: 12px 25px; border-radius: 12px; margin-bottom: 20px; font-size: 1.1rem; font-weight: bold;
+    padding: 12px 25px; border-radius: 12px; margin-bottom: 18px; font-size: 1.1rem; font-weight: bold;
   }
   .score-box span { display: block; font-size: 1.6rem; text-align: center; margin-top: 4px; }
   #taunt {
@@ -39,27 +40,30 @@
 </head>
 <body>
 
-  <h1>Can You Beat Alo? 😈</h1>
+  <h1>First to 5 Wins 🐕</h1>
+  <div class="subtitle">Beat Alo to 5 points (if you can)</div>
   <div class="scoreboard">
-    <div class="score-box">You ❤️<span id="pScore">0</span></div>
-    <div class="score-box">Alo 😈<span id="aScore">0</span></div>
+    <div class="score-box">Neachi ❤️<span id="pScore">0</span></div>
+    <div class="score-box">Alo 🐕<span id="aScore">0</span></div>
   </div>
-  <div id="taunt">Your turn! Go ahead, try to win 😉</div>
+  <div id="taunt">Your turn! Go ahead, try to score 😉</div>
 
   <div class="board" id="board"></div>
-  <button onclick="resetGame()">Play Again</button>
+  <button id="actionBtn" onclick="nextRound()">Next Round</button>
 
 <script>
   let board = ["", "", "", "", "", "", "", "", ""];
+  let playerScore = 0;
   let aloScore = 0;
-  let gameOver = false;
+  let roundOver = false;
+  let matchOver = false;
 
   const taunts = [
-    "OOPS! Too slow, Alo stole your winning spot 😈",
+    "OOPS! Too slow, Alo stole your winning spot 🐕",
     "Almost had me! Nice try though 😂",
-    "Alo doesn't lose. Better luck next year! ✨",
+    "Alo doesn't lose. Better luck next round! ✨",
     "SO CLOSE! Still 0 points for you 💀",
-    "Did you really think Alo would let you win? 😜"
+    "Did you really think Alo would let you score? 😜"
   ];
 
   const wins = [
@@ -81,79 +85,109 @@
   }
 
   function playerMove(i) {
-    if (gameOver || board[i] !== "") return;
+    if (roundOver || matchOver || board[i] !== "") return;
 
-    // Check if this move would make HER win
     let testBoard = [...board];
     testBoard[i] = "❤️";
+
     if (checkWin(testBoard, "❤️")) {
-      // RAGEBAIT TWIST: Alo steals the square & forces a win!
-      board[i] = "😈";
-      forceAloWin();
-      return;
+      if (Math.random() < 0.0001) {
+        board[i] = "❤️";
+        render();
+        handlePlayerWin();
+        return;
+      } else {
+        board[i] = "🐕";
+        forceAloWin();
+        return;
+      }
     }
 
     board[i] = "❤️";
     render();
 
     setTimeout(() => {
-      if (!gameOver) aloMove();
+      if (!roundOver && !matchOver) aloMove();
     }, 300);
   }
 
   function aloMove() {
-    // Let her get 2 in a row easily so she thinks she's winning!
     let empty = board.map((v, idx) => v === "" ? idx : null).filter(v => v !== null);
     if (empty.length === 0) {
       forceAloWin();
       return;
     }
 
-    // Pick a move that doesn't immediately block her 2-in-a-row to give false hope
     let safeMoves = empty.filter(idx => {
       let copy = [...board];
-      copy[idx] = "😈";
-      return !checkWin(copy, "😈");
+      copy[idx] = "🐕";
+      return !checkWin(copy, "🐕");
     });
 
     let choice = safeMoves.length > 0 ? safeMoves[Math.floor(Math.random() * safeMoves.length)] : empty[0];
-    board[choice] = "😈";
+    board[choice] = "🐕";
     render();
 
-    if (checkWin(board, "😈")) {
-      endRound();
+    if (checkWin(board, "🐕")) {
+      endAloRound();
     } else {
-      document.getElementById("taunt").innerText = "Ooh, one more move and you win... 👀";
+      document.getElementById("taunt").innerText = "Ooh, one more move and you score... 👀";
     }
   }
 
   function forceAloWin() {
-    // Alo magically converts a line into 😈 to win instantly
     for (let combo of wins) {
       if (!combo.every(idx => board[idx] === "❤️")) {
-        combo.forEach(idx => board[idx] = "😈");
+        combo.forEach(idx => board[idx] = "🐕");
         break;
       }
     }
     render();
-    endRound();
+    endAloRound();
   }
 
-  function endRound() {
-    gameOver = true;
+  function handlePlayerWin() {
+    roundOver = true;
+    playerScore++;
+    document.getElementById("pScore").innerText = playerScore;
+    if (playerScore >= 5) {
+      matchOver = true;
+      document.getElementById("taunt").innerText = "NO WAY!! You beat the 0.01% odds and won 5-0!! 🏆❤️";
+      document.getElementById("actionBtn").innerText = "Restart Match";
+    } else {
+      document.getElementById("taunt").innerText = "WAIT WHAT?! You actually hit the 0.01% chance!! 😱❤️";
+    }
+  }
+
+  function endAloRound() {
+    roundOver = true;
     aloScore++;
     document.getElementById("aScore").innerText = aloScore;
-    document.getElementById("taunt").innerText = taunts[Math.floor(Math.random() * taunts.length)];
+    if (aloScore >= 5) {
+      matchOver = true;
+      document.getElementById("taunt").innerText = "5 - " + playerScore + "! Alo wins the match! Happy New Year baby 🐕❤️";
+      document.getElementById("actionBtn").innerText = "Play Again";
+    } else {
+      document.getElementById("taunt").innerText = taunts[Math.floor(Math.random() * taunts.length)];
+    }
   }
 
   function checkWin(b, player) {
     return wins.some(combo => combo.every(idx => b[idx] === player));
   }
 
-  function resetGame() {
+  function nextRound() {
+    if (matchOver) {
+      playerScore = 0;
+      aloScore = 0;
+      document.getElementById("pScore").innerText = "0";
+      document.getElementById("aScore").innerText = "0";
+      document.getElementById("actionBtn").innerText = "Next Round";
+      matchOver = false;
+    }
     board = ["", "", "", "", "", "", "", "", ""];
-    gameOver = false;
-    document.getElementById("taunt").innerText = "Round 2! You got this (maybe) 😈";
+    roundOver = false;
+    document.getElementById("taunt").innerText = "New round! Try to hit 5 points 🐕";
     render();
   }
 
