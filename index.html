@@ -8,24 +8,56 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     display: flex; flex-direction: column; justify-content: center; align-items: center;
-    min-height: 100vh; background: linear-gradient(135deg, #1a1a2e, #16213e);
-    font-family: 'Georgia', serif; overflow: hidden; padding: 20px; color: #fff;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #ffffff 0%, #fcf7fc 40%, #f5d8f5 75%, #e8a8e8 100%);
+    font-family: 'Georgia', serif; overflow: hidden; padding: 20px; color: #4a235a;
   }
-  #lock-screen { text-align: center; background: rgba(255,255,255,0.08); padding: 30px; border-radius: 15px; width: 300px; }
-  #lock-screen input { width: 100%; padding: 12px; margin: 15px 0; border-radius: 8px; border: none; text-align: center; font-size: 1rem; outline: none; }
-  #lock-screen button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #d9534f; color: #fff; font-size: 1rem; font-weight: bold; cursor: pointer; }
-  #error { color: #ff6b6b; font-size: 0.85rem; margin-top: 10px; display: none; }
+  #lock-screen {
+    text-align: center; background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid #e2b8e8; padding: 30px; border-radius: 18px; width: 300px;
+    box-shadow: 0 10px 25px rgba(142, 68, 173, 0.12);
+  }
+  #lock-screen h3 { color: #6c3483; margin-bottom: 5px; }
+  #lock-screen input {
+    width: 100%; padding: 12px; margin: 15px 0; border-radius: 10px;
+    border: 1.5px solid #e2b8e8; background: #fdf6fe; color: #4a235a;
+    text-align: center; font-size: 1rem; outline: none;
+  }
+  #lock-screen button {
+    width: 100%; padding: 12px; border: none; border-radius: 25px;
+    background: linear-gradient(135deg, #9b59b6, #7d3c98);
+    color: #fff; font-size: 1rem; font-weight: bold; cursor: pointer;
+    box-shadow: 0 6px 15px rgba(125, 60, 152, 0.25);
+  }
+  #error { color: #c0392b; font-size: 0.85rem; margin-top: 10px; display: none; }
 
   #main-content { display: none; flex-direction: column; align-items: center; }
-  .hint { color: #f8d210; margin-bottom: 30px; font-size: 1rem; animation: pulse 1.5s infinite; }
+  .hint { color: #7d3c98; margin-bottom: 30px; font-size: 1rem; font-weight: bold; animation: pulse 1.5s infinite; }
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
-  .envelope-wrapper { position: relative; width: 320px; height: 210px; background: #d9534f; border-radius: 0 0 10px 10px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); cursor: pointer; }
-  .flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 115px solid #c9302c; transform-origin: top; transition: transform 0.6s ease; z-index: 4; }
-  .pocket { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 160px solid #e06666; border-right: 160px solid #e06666; border-bottom: 105px solid #d9534f; border-top: 105px solid transparent; border-radius: 0 0 10px 10px; z-index: 3; }
-  .letter { position: absolute; bottom: 10px; left: 15px; width: 290px; height: 185px; background: #fffdf7; border-radius: 8px; padding: 20px; z-index: 2; transition: transform 0.8s ease 0.3s, height 0.8s ease 0.3s; overflow-y: auto; }
-  .letter-text { font-size: 0.95rem; line-height: 1.6; color: #333; opacity: 0; transition: opacity 0.5s ease 0.8s; }
-  .letter-text h2 { color: #c9302c; font-size: 1.2rem; margin-bottom: 12px; }
+  .envelope-wrapper {
+    position: relative; width: 320px; height: 210px; background: #9b59b6;
+    border-radius: 0 0 12px 12px; box-shadow: 0 15px 35px rgba(125, 60, 152, 0.25); cursor: pointer;
+  }
+  .flap {
+    position: absolute; top: 0; left: 0; width: 0; height: 0;
+    border-left: 160px solid transparent; border-right: 160px solid transparent;
+    border-top: 115px solid #8e44ad; transform-origin: top; transition: transform 0.6s ease; z-index: 4;
+  }
+  .pocket {
+    position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+    border-left: 160px solid #af7ac5; border-right: 160px solid #af7ac5;
+    border-bottom: 105px solid #9b59b6; border-top: 105px solid transparent;
+    border-radius: 0 0 12px 12px; z-index: 3;
+  }
+  .letter {
+    position: absolute; bottom: 10px; left: 15px; width: 290px; height: 185px;
+    background: #ffffff; border: 1px solid #ead1ee; border-radius: 10px; padding: 20px; z-index: 2;
+    transition: transform 0.8s ease 0.3s, height 0.8s ease 0.3s; overflow-y: auto;
+    box-shadow: 0 5px 15px rgba(125, 60, 152, 0.1);
+  }
+  .letter-text { font-size: 0.95rem; line-height: 1.6; color: #4a235a; opacity: 0; transition: opacity 0.5s ease 0.8s; }
+  .letter-text h2 { color: #7d3c98; font-size: 1.2rem; margin-bottom: 12px; }
   .letter-text p { margin-bottom: 14px; }
 
   .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
@@ -36,7 +68,7 @@
 <body>
 
 <div id="lock-screen">
-  <h3>🔒 Your Nickname</h3>
+  <h3>🔒 For Neachi</h3>
   <input type="password" id="passInput" placeholder="Enter password">
   <button onclick="unlock()">Unlock</button>
   <p id="error">Wrong password, try again!</p>
@@ -54,7 +86,7 @@
         <p>Iiloveuusomuchh neachi koo, I hope our almost a year tgt did become more fun to u I hope u enjoyed our time together because there will be more unlimited years for us to spend tgt!</p>
         <p>I'm sorry for all the things na nasaktan kita, I always regret whenever I made u feel sad and hurt and I hope can always make it to u. Everytime na nag aaway tayo and sa pag hindi natin pag kasunduan that made u feel sad I'm really sorry neachi, this new year and more coming years I hope it will become more good to us while we are building our life tgt.</p>
         <p>I hope u know I'm always thinking and planning our future together I don't want u thinking na makakahanap o nag hahanap ako ng iba kasi u are all that I need and worth waiting for. I don't want another I want our kisses and hugs forever, you are always more than u think to me I've always loved u so so so muchhh.</p>
-        <p>Again Happy new year neachi babyy koo mahal na mahal kita palagi thea, I hope u heal from all the things u don't talk about. Iloveusomuchh. ❤️</p>
+        <p>Again Happy new year neachi babyy koo mahal na mahal kita palagi thea, I hope u heal from all the things u don't talk about. Iloveusomuchh. 💜</p>
       </div>
     </div>
   </div>
@@ -63,7 +95,7 @@
 <audio id="bgMusic" src="song.mp3" loop></audio>
 
 <script>
-  const PASS = "neachi"; // Change your password here
+  const PASS = "2027"; // Change your password here
 
   function unlock() {
     if (document.getElementById('passInput').value === PASS) {
