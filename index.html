@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ✉️</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    min-height: 100vh; background: linear-gradient(135deg, #1a1a2e, #16213e);
+    font-family: 'Georgia', serif; overflow: hidden; padding: 20px; color: #fff;
+  }
+  #lock-screen { text-align: center; background: rgba(255,255,255,0.08); padding: 30px; border-radius: 15px; width: 300px; }
+  #lock-screen input { width: 100%; padding: 12px; margin: 15px 0; border-radius: 8px; border: none; text-align: center; font-size: 1rem; outline: none; }
+  #lock-screen button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #d9534f; color: #fff; font-size: 1rem; font-weight: bold; cursor: pointer; }
+  #error { color: #ff6b6b; font-size: 0.85rem; margin-top: 10px; display: none; }
+
+  #main-content { display: none; flex-direction: column; align-items: center; }
+  .hint { color: #f8d210; margin-bottom: 30px; font-size: 1rem; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .envelope-wrapper { position: relative; width: 320px; height: 210px; background: #d9534f; border-radius: 0 0 10px 10px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); cursor: pointer; }
+  .flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 115px solid #c9302c; transform-origin: top; transition: transform 0.6s ease; z-index: 4; }
+  .pocket { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 160px solid #e06666; border-right: 160px solid #e06666; border-bottom: 105px solid #d9534f; border-top: 105px solid transparent; border-radius: 0 0 10px 10px; z-index: 3; }
+  .letter { position: absolute; bottom: 10px; left: 15px; width: 290px; height: 185px; background: #fffdf7; border-radius: 8px; padding: 20px; z-index: 2; transition: transform 0.8s ease 0.3s, height 0.8s ease 0.3s; overflow-y: auto; }
+  .letter-text { font-size: 0.95rem; line-height: 1.5; color: #333; opacity: 0; transition: opacity 0.5s ease 0.8s; }
+  .letter-text h2 { color: #c9302c; font-size: 1.2rem; margin-bottom: 10px; }
+
+  .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+  .envelope-wrapper.open .letter { transform: translateY(-130px); height: 360px; z-index: 5; }
+  .envelope-wrapper.open .letter-text { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div id="lock-screen">
+  <h3>🔒 Private Letter</h3>
+  <input type="password" id="passInput" placeholder="Enter password">
+  <button onclick="unlock()">Unlock</button>
+  <p id="error">Wrong password, try again!</p>
+</div>
+
+<div id="main-content">
+  <div class="hint" id="hint">Tap the envelope to open ✉️</div>
+  <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="pocket"></div>
+    <div class="letter">
+      <div class="letter-text">
+        <h2>Happy New Year! ✨</h2>
+        <p>Write your first letter here...</p>
+        <br><br>
+        <h2>Letter #2 ❤️</h2>
+        <p>Write your second letter here...</p>
+        <br><br>
+        <p>Forever yours,<br>Your Name</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="bgMusic" src="song.mp3" loop></audio>
+
+<script>
+  const PASS = "2027"; // Change your password here
+
+  function unlock() {
+    if (document.getElementById('passInput').value === PASS) {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('main-content').style.display = 'flex';
+    } else {
+      document.getElementById('error').style.display = 'block';
+    }
+  }
+
+  function openEnvelope() {
+    const env = document.getElementById('envelope');
+    if (!env.classList.contains('open')) {
+      env.classList.add('open');
+      document.getElementById('hint').style.display = 'none';
+      document.getElementById('bgMusic').play().catch(() => {});
+    }
+  }
+</script>
+
+</body>
+</html>
