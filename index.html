@@ -68,7 +68,7 @@
 <body>
 
 <div id="lock-screen">
-  <h3>🔒 For Neachi</h3>
+  <h3>🔒 Your Nickname</h3>
   <input type="password" id="passInput" placeholder="Enter password">
   <button onclick="unlock()">Unlock</button>
   <p id="error">Wrong password, try again!</p>
@@ -95,7 +95,7 @@
 <audio id="bgMusic" src="song.mp3" loop></audio>
 
 <script>
-  const PASS = "2027"; // Change your password here
+  const PASS = "neachi"; // Change your password here
 
   function unlock() {
     if (document.getElementById('passInput').value === PASS) {
