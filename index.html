@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For You ✉️</title>
+<title>Happy New Year Neachi ✉️</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -24,18 +24,19 @@
   .flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 115px solid #c9302c; transform-origin: top; transition: transform 0.6s ease; z-index: 4; }
   .pocket { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 160px solid #e06666; border-right: 160px solid #e06666; border-bottom: 105px solid #d9534f; border-top: 105px solid transparent; border-radius: 0 0 10px 10px; z-index: 3; }
   .letter { position: absolute; bottom: 10px; left: 15px; width: 290px; height: 185px; background: #fffdf7; border-radius: 8px; padding: 20px; z-index: 2; transition: transform 0.8s ease 0.3s, height 0.8s ease 0.3s; overflow-y: auto; }
-  .letter-text { font-size: 0.95rem; line-height: 1.5; color: #333; opacity: 0; transition: opacity 0.5s ease 0.8s; }
-  .letter-text h2 { color: #c9302c; font-size: 1.2rem; margin-bottom: 10px; }
+  .letter-text { font-size: 0.95rem; line-height: 1.6; color: #333; opacity: 0; transition: opacity 0.5s ease 0.8s; }
+  .letter-text h2 { color: #c9302c; font-size: 1.2rem; margin-bottom: 12px; }
+  .letter-text p { margin-bottom: 14px; }
 
   .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
-  .envelope-wrapper.open .letter { transform: translateY(-130px); height: 360px; z-index: 5; }
+  .envelope-wrapper.open .letter { transform: translateY(-150px); height: 420px; z-index: 5; }
   .envelope-wrapper.open .letter-text { opacity: 1; }
 </style>
 </head>
 <body>
 
 <div id="lock-screen">
-  <h3>🔒 Private Letter</h3>
+  <h3>🔒 Your Nickname</h3>
   <input type="password" id="passInput" placeholder="Enter password">
   <button onclick="unlock()">Unlock</button>
   <p id="error">Wrong password, try again!</p>
@@ -48,13 +49,12 @@
     <div class="pocket"></div>
     <div class="letter">
       <div class="letter-text">
-        <h2>Happy New Year! ✨</h2>
-        <p>Write your first letter here...</p>
-        <br><br>
-        <h2>Letter #2 ❤️</h2>
-        <p>Write your second letter here...</p>
-        <br><br>
-        <p>Forever yours,<br>Your Name</p>
+        <h2>Happy New Year Neachi!! ✨</h2>
+        <p>Mahal na mahal kita so muchhh. I've enjoyed our years together and still looking forward this new year, I can't wait to spend much much much more years tgt with u, I hope our years tgt will never end. While being with me, I wish you the best, healthier, fun, happy, fortune and all the best things this new year and every year.</p>
+        <p>Iiloveuusomuchh neachi koo, I hope our almost a year tgt did become more fun to u I hope u enjoyed our time together because there will be more unlimited years for us to spend tgt!</p>
+        <p>I'm sorry for all the things na nasaktan kita, I always regret whenever I made u feel sad and hurt and I hope can always make it to u. Everytime na nag aaway tayo and sa pag hindi natin pag kasunduan that made u feel sad I'm really sorry neachi, this new year and more coming years I hope it will become more good to us while we are building our life tgt.</p>
+        <p>I hope u know I'm always thinking and planning our future together I don't want u thinking na makakahanap o nag hahanap ako ng iba kasi u are all that I need and worth waiting for. I don't want another I want our kisses and hugs forever, you are always more than u think to me I've always loved u so so so muchhh.</p>
+        <p>Again Happy new year neachi babyy koo mahal na mahal kita palagi thea, I hope u heal from all the things u don't talk about. Iloveusomuchh. ❤️</p>
       </div>
     </div>
   </div>
@@ -63,7 +63,7 @@
 <audio id="bgMusic" src="song.mp3" loop></audio>
 
 <script>
-  const PASS = "2027"; // Change your password here
+  const PASS = "neachi"; // Change your password here
 
   function unlock() {
     if (document.getElementById('passInput').value === PASS) {
