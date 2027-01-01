@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Beat Alo 🐕</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
   body {
     display: flex; flex-direction: column; justify-content: center; align-items: center;
     min-height: 100vh;
@@ -14,68 +14,66 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 14px;
   }
   .tabs {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 14px;
-    background: rgba(255,255,255,0.75); padding: 6px; border-radius: 22px;
-    border: 1.5px solid #e2b8e8; max-width: 340px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 12px;
+    background: rgba(255,255,255,0.9); padding: 6px; border-radius: 22px;
+    border: 1.5px solid #e2b8e8; max-width: 355px;
   }
   .tab {
-    padding: 7px 12px; border-radius: 16px; border: none; background: transparent;
-    color: #7d3c98; font-weight: bold; font-size: 0.82rem; cursor: pointer; transition: 0.2s;
+    padding: 7px 10px; border-radius: 16px; border: none; background: transparent;
+    color: #7d3c98; font-weight: bold; font-size: 0.78rem; cursor: pointer;
   }
-  .tab.active {
-    background: linear-gradient(135deg, #9b59b6, #7d3c98); color: #fff;
-    box-shadow: 0 3px 10px rgba(125, 60, 152, 0.2);
-  }
-  h1 { font-size: 1.35rem; margin-bottom: 4px; color: #6c3483; }
+  .tab.active { background: #8e44ad; color: #fff; }
+  h1 { font-size: 1.35rem; margin-bottom: 3px; color: #6c3483; }
   .subtitle { font-size: 0.82rem; color: #884ea0; margin-bottom: 10px; }
   .scoreboard {
-    display: flex; gap: 30px; background: rgba(255, 255, 255, 0.85);
+    display: flex; gap: 30px; background: rgba(255, 255, 255, 0.92);
     border: 1.5px solid #e2b8e8; padding: 8px 24px; border-radius: 14px;
-    margin-bottom: 12px; font-size: 1rem; font-weight: bold;
-    box-shadow: 0 4px 15px rgba(142, 68, 173, 0.08);
+    margin-bottom: 10px; font-size: 1rem; font-weight: bold;
   }
   .score-box span { display: block; font-size: 1.45rem; text-align: center; margin-top: 2px; color: #7d3c98; }
   #taunt {
     min-height: 40px; text-align: center; color: #7d3c98; font-size: 0.9rem;
-    margin-bottom: 10px; max-width: 310px; font-style: italic; font-weight: 500;
+    margin-bottom: 10px; max-width: 315px; font-style: italic; font-weight: 500;
   }
   .game-area { display: none; flex-direction: column; align-items: center; }
   .game-area.active { display: flex; }
 
   .rps-arena {
     display: flex; gap: 25px; align-items: center; justify-content: center;
-    background: rgba(255,255,255,0.85); border: 1.5px solid #e2b8e8;
+    background: #fff; border: 1.5px solid #e2b8e8;
     padding: 18px 28px; border-radius: 18px; margin-bottom: 16px; font-size: 2.6rem;
   }
   .rps-btns { display: flex; gap: 12px; }
   .rps-btn {
     padding: 12px 18px; font-size: 1.6rem; border-radius: 16px; border: 1.5px solid #e2b8e8;
-    background: #fdf6fe; cursor: pointer; box-shadow: 0 4px 10px rgba(125,60,152,0.1);
+    background: #fdf6fe; cursor: pointer;
   }
   .rps-btn:active { transform: scale(0.92); background: #f3dcf6; }
 
-  canvas {
-    background: #fdf6fe; border: 2px solid #d7bde2; border-radius: 18px;
-    box-shadow: 0 10px 25px rgba(142, 68, 173, 0.15); touch-action: none;
+  .battle-box {
+    width: 305px; background: #fff; border: 1.5px solid #e2b8e8;
+    padding: 18px; border-radius: 18px; text-align: center;
   }
+  .bar-bg {
+    width: 100%; height: 24px; background: #e8daef; border-radius: 12px;
+    overflow: hidden; margin: 12px 0; border: 1.5px solid #d2b4de; position: relative;
+  }
+  .bar-fill { height: 100%; width: 50%; background: linear-gradient(90deg, #e94560, #9b59b6); }
+  .rl-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2ecc71, #8e44ad); transition: width 0.08s; }
+  .love-fill-p { height: 100%; width: 0%; background: #e94560; transition: width 0.06s; }
+  .love-fill-a { height: 100%; width: 0%; background: #8e44ad; transition: width 0.06s; }
 
-  .tug-box {
-    width: 300px; background: rgba(255,255,255,0.85); border: 1.5px solid #e2b8e8;
-    padding: 20px; border-radius: 18px; text-align: center;
+  .rl-light {
+    font-size: 1.15rem; font-weight: bold; padding: 8px 16px; border-radius: 12px;
+    margin-bottom: 8px; display: inline-block;
   }
-  .tug-bar-bg {
-    width: 100%; height: 26px; background: #e8daef; border-radius: 13px;
-    overflow: hidden; position: relative; margin: 16px 0; border: 1.5px solid #d2b4de;
-  }
-  .tug-fill {
-    height: 100%; width: 50%; background: linear-gradient(90deg, #e94560, #9b59b6);
-    transition: width 0.08s;
-  }
+  .rl-green { background: #d4efdf; color: #1e8449; }
+  .rl-red { background: #fadbd8; color: #c0392b; }
+
   .tap-btn {
-    width: 135px; height: 135px; border-radius: 50%; border: none;
+    width: 130px; height: 130px; border-radius: 50%; border: none;
     background: linear-gradient(135deg, #e94560, #9b59b6); color: #fff;
-    font-size: 1.15rem; font-weight: bold; cursor: pointer;
-    box-shadow: 0 8px 20px rgba(155, 89, 182, 0.35);
+    font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 8px;
   }
   .tap-btn:active { transform: scale(0.92); }
 
@@ -86,7 +84,7 @@
   }
   .keeper {
     position: absolute; top: 25px; left: 50%; transform: translateX(-50%);
-    font-size: 2.6rem; transition: left 0.25s ease;
+    font-size: 2.6rem; transition: left 0.2s ease;
   }
   .kick-btn {
     padding: 10px 16px; border-radius: 12px; border: 1.5px solid #e2b8e8;
@@ -96,9 +94,7 @@
 
   .main-btn {
     margin-top: 16px; padding: 11px 28px; border: none; border-radius: 25px;
-    background: linear-gradient(135deg, #9b59b6, #7d3c98);
-    color: #fff; font-size: 0.95rem; font-weight: bold; cursor: pointer;
-    box-shadow: 0 6px 15px rgba(125, 60, 152, 0.25);
+    background: #8e44ad; color: #fff; font-size: 0.95rem; font-weight: bold; cursor: pointer;
   }
 </style>
 </head>
@@ -106,10 +102,10 @@
 
   <div class="tabs">
     <button class="tab active" onclick="switchGame('rps', this)">1. RPS ✊</button>
-    <button class="tab" onclick="switchGame('hockey', this)">2. Hockey 🏒</button>
-    <button class="tab" onclick="switchGame('catcher', this)">3. Catch 💖</button>
-    <button class="tab" onclick="switchGame('tug', this)">4. Tug War 💪</button>
-    <button class="tab" onclick="switchGame('penalty', this)">5. Penalty ⚽</button>
+    <button class="tab" onclick="switchGame('rlgl', this)">2. Red/Green 🚦</button>
+    <button class="tab" onclick="switchGame('tug', this)">3. Tug War 💪</button>
+    <button class="tab" onclick="switchGame('penalty', this)">4. Penalty ⚽</button>
+    <button class="tab" onclick="switchGame('love', this)">5. Love U More 💕</button>
   </div>
 
   <h1>First to 5 Wins 🐕</h1>
@@ -134,22 +130,22 @@
     </div>
   </div>
 
-  <div id="hockey" class="game-area">
-    <canvas id="hockeyCanvas" width="280" height="340"></canvas>
-  </div>
-
-  <div id="catcher" class="game-area">
-    <canvas id="catchCanvas" width="280" height="330"></canvas>
-    <div style="font-size:0.8rem; color:#884ea0; margin-top:6px;">First to catch 5 hearts gets 1 point!</div>
+  <div id="rlgl" class="game-area">
+    <div class="battle-box">
+      <div class="rl-light rl-green" id="rlLight">🟢 GREEN LIGHT! RUN!</div>
+      <div style="font-size:0.85rem; color:#7d3c98;" id="rlAlo">🐕 Alo is looking away...</div>
+      <div class="bar-bg"><div class="rl-fill" id="rlFill"></div></div>
+      <button class="tap-btn" onclick="runStep()">TAP TO RUN! 🏃‍♀️</button>
+    </div>
   </div>
 
   <div id="tug" class="game-area">
-    <div class="tug-box">
+    <div class="battle-box">
       <div style="display:flex; justify-content:space-between; font-weight:bold;">
-        <span>❤️ You</span><span>Alo 🐕</span>
+        <span>❤️ You</span><span id="tugStatus">Alo 🐕</span>
       </div>
-      <div class="tug-bar-bg"><div class="tug-fill" id="tugFill"></div></div>
-      <button class="tap-btn" id="tugBtn" onclick="pullRope()">TAP FAST! 🔥</button>
+      <div class="bar-bg"><div class="bar-fill" id="tugFill"></div></div>
+      <button class="tap-btn" onclick="pullRope()">TAP FAST! 💪</button>
     </div>
   </div>
 
@@ -161,6 +157,16 @@
       <button class="kick-btn" onclick="shootBall('right')">➡️ ⚽</button>
     </div>
     <div style="font-size:0.82rem; color:#884ea0; margin-top:8px;">Pick a corner to shoot past Alo!</div>
+  </div>
+
+  <div id="love" class="game-area">
+    <div class="battle-box">
+      <div style="font-size:0.85rem; font-weight:bold; color:#e94560;">Neachi's Love ❤️</div>
+      <div class="bar-bg" style="margin:6px 0 12px;"><div class="love-fill-p" id="loveFillP"></div></div>
+      <div style="font-size:0.85rem; font-weight:bold; color:#8e44ad;">Alo's Love 🐕</div>
+      <div class="bar-bg" style="margin:6px 0 14px;"><div class="love-fill-a" id="loveFillA"></div></div>
+      <button class="tap-btn" onclick="tapLove()">I LOVE U MORE! 💕</button>
+    </div>
   </div>
 
   <button class="main-btn" id="restartBtn" style="display:none;" onclick="resetMatch()">Play Again</button>
@@ -191,15 +197,15 @@
     document.getElementById('pHand').innerText = "❓";
     document.getElementById('aHand').innerText = "❓";
     document.getElementById('keeper').style.left = "50%";
-    tugPos = 50; updateTugUI();
-    pCatch = 0; aCatch = 0; spawnHeart();
-    resetPuck();
+    pLove = 0; aLove = 0; updateLoveUI();
+    tugPos = 50; aloRageBoost = 0; updateTugUI();
+    rlPos = 0; isRedLight = false; setLight(false); updateRlUI();
     const hints = {
       rps: "Pick Rock, Paper, or Scissors! 😉",
-      hockey: "Drag your paddle to score! 🏒",
-      catcher: "Slide to catch 5 hearts before Alo! 💖",
-      tug: "Tap the circle fast to pull the rope! 💪",
-      penalty: "Tap Left, Center, or Right to shoot! ⚽"
+      rlgl: "Tap on GREEN! Freeze on RED! 🚦",
+      tug: "Tap fast! Watch out for Alo's power bursts! 💪",
+      penalty: "Tap Left, Center, or Right to shoot! ⚽",
+      love: "Tap super fast to prove who loves who more! 💕"
     };
     document.getElementById('taunt').innerText = hints[currentGame];
   }
@@ -219,29 +225,30 @@
     } else if (Math.random() < 0.00001) {
       playerScore++; updateScoreUI(); matchOver = true;
       document.getElementById('taunt').innerText = "NO WAY!! You hit the 0.001% odds and won 5-" + aloScore + "!! 🏆❤️";
-      document.getElementById('restartBtn').style.display = "inline-block";
-      return true;
-    } else {
-      awardAloPoint(true);
-      return false;
-    }
-  }
-
-  function awardAloPoint(wasStolen = false) {
-    aloScore++; updateScoreUI();
-    if (aloScore >= 5) {
-      matchOver = true;
-      document.getElementById('taunt').innerText = "5 - " + playerScore + " COMEBACK!! Alo wins! Happy New Year baby 🐕❤️";
-      document.getElementById('restartBtn').style.display = "inline-block";
-    } else if (wasStolen || playerScore >= 4) {
-      document.getElementById('taunt').innerText = rageTaunts[Math.floor(Math.random() * rageTaunts.length)];
-    } else {
-      document.getElementById('taunt').innerText = "Alo gets a point! 🐕";
-    }
-  }
-
-  function playRPS(pChoice) {
-    if (matchOver) return;
+document.getElementById('restartBtn').style.display = "inline-block";
+return true;
+} else {
+awardAloPoint(true);
+return false;
+}
+}
+function awardAloPoint(wasStolen = false) {
+aloScore++; updateScoreUI();
+if (aloScore >= 5) {
+matchOver = true;
+document.getElementById('taunt').innerText = currentGame === 'love'
+? "5 - 0!! Alo ALWAYS loves Neachi more!! Happy New Year baby 🐕💕"
+: "5 - " + playerScore + " COMEBACK!! Alo wins! Happy New Year baby 🐕❤️";
+document.getElementById('restartBtn').style.display = "inline-block";
+} else if (wasStolen || playerScore >= 4) {
+document.getElementById('taunt').innerText = rageTaunts[Math.floor(Math.random() * rageTaunts.length)];
+} else {
+document.getElementById('taunt').innerText = "Alo gets a point! 🐕";
+}
+}
+/* 1. RPS */
+function playRPS(pChoice) {
+if (matchOver) return;
 const beats = { '✊': '✌️', '✋': '✊', '✌️': '✋' };
 const losesTo = { '✊': '✋', '✋': '✌️', '✌️': '✊' };
 const all = ['✊', '✋', '✌️'];
@@ -260,96 +267,83 @@ document.getElementById('aHand').innerText = losesTo[pChoice];
 awardAloPoint(true);
 }
 }
-const hCanvas = document.getElementById('hockeyCanvas'), hCtx = hCanvas.getContext('2d');
-let puck = { x: 140, y: 170, vx: 3, vy: 4, r: 12 }, player = { x: 140, y: 290, r: 22 }, alo = { x: 140, y: 50, r: 22 };
-function resetPuck() { puck.x = 140; puck.y = 170; puck.vx = Math.random() > 0.5 ? 3 : -3; puck.vy = Math.random() > 0.5 ? 4 : -4; }
-function movePaddle(clientX, clientY) {
-const r = hCanvas.getBoundingClientRect();
-player.x = Math.max(player.r, Math.min(hCanvas.width - player.r, clientX - r.left));
-player.y = Math.max(hCanvas.height / 2 + player.r, Math.min(hCanvas.height - player.r, clientY - r.top));
+/* 2. RED LIGHT, GREEN LIGHT */
+let rlPos = 0, isRedLight = false, rlTimer = null;
+function updateRlUI() { document.getElementById('rlFill').style.width = Math.min(100, rlPos) + "%"; }
+function setLight(red) {
+isRedLight = red;
+const lightEl = document.getElementById('rlLight');
+const aloEl = document.getElementById('rlAlo');
+if (red) {
+lightEl.className = "rl-light rl-red";
+lightEl.innerText = "🔴 RED LIGHT! FREEZE!";
+aloEl.innerText = "🐕👀 Alo is watching you!";
+} else {
+lightEl.className = "rl-light rl-green";
+lightEl.innerText = "🟢 GREEN LIGHT! RUN!";
+aloEl.innerText = "🐕 Alo is looking away...";
 }
-hCanvas.addEventListener('touchmove', e => { e.preventDefault(); movePaddle(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
-hCanvas.addEventListener('mousemove', e => movePaddle(e.clientX, e.clientY));
-function loopHockey() {
-if (currentGame === 'hockey' && !matchOver) {
-puck.x += puck.vx; puck.y += puck.vy;
-if (puck.x - puck.r < 0 || puck.x + puck.r > hCanvas.width) puck.vx *= -1;
-const inGoal = puck.x > 90 && puck.x < 190;
-if (puck.y - puck.r < 0) {
-if (inGoal) {
-if (playerScore < 4 || Math.random() < 0.00001) { tryAwardPlayerPoint(); resetPuck(); }
-else { puck.y = puck.r + 5; puck.vy = 11; puck.vx = (140 - puck.x) * 0.15; document.getElementById('taunt').innerText = "ACCESS DENIED 🐕💨"; }
-} else puck.vy *= -1;
 }
-if (puck.y + puck.r > hCanvas.height) {
-if (inGoal) { awardAloPoint(playerScore >= 4); resetPuck(); } else puck.vy *= -1;
+function scheduleLight() {
+clearTimeout(rlTimer);
+if (currentGame !== 'rlgl' || matchOver) return;
+let delay = isRedLight ? (1000 + Math.random() * 900) : (1100 + Math.random() * 1400);
+rlTimer = setTimeout(() => {
+if (currentGame !== 'rlgl' || matchOver) return;
+setLight(!isRedLight);
+scheduleLight();
+}, delay);
 }
-let spd = playerScore < 4 ? 3.2 : 8.8;
-if (alo.x < puck.x - 5) alo.x += spd; if (alo.x > puck.x + 5) alo.x -= spd;
-alo.x = Math.max(alo.r, Math.min(hCanvas.width - alo.r, alo.x));
-[player, alo].forEach((pad, idx) => {
-let dx = puck.x - pad.x, dy = puck.y - pad.y;
-if (Math.hypot(dx, dy) < puck.r + pad.r) {
-let ang = Math.atan2(dy, dx), s = (idx === 1 && playerScore >= 4) ? 9 : 6.5;
-puck.vx = Math.cos(ang) * s; puck.vy = Math.sin(ang) * s;
+function runStep() {
+if (matchOver || currentGame !== 'rlgl') return;
+if (!rlTimer) scheduleLight();
+if (isRedLight) {
+rlPos = 0; updateRlUI();
+awardAloPoint();
+return;
 }
-});
+rlPos += 11;
+// At 4 points, right before she crosses the finish line, Alo instant-turns RED!
+if (playerScore >= 4 && rlPos >= 88 && Math.random() >= 0.00001) {
+setLight(true);
+rlPos = 0; updateRlUI();
+awardAloPoint(true);
+scheduleLight();
+return;
 }
-hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
-hCtx.strokeStyle = "#e2b8e8"; hCtx.lineWidth = 2;
-hCtx.beginPath(); hCtx.moveTo(0, 170); hCtx.lineTo(280, 170); hCtx.stroke();
-hCtx.beginPath(); hCtx.arc(140, 170, 38, 0, Math.PI * 2); hCtx.stroke();
-hCtx.fillStyle = "#9b59b6"; hCtx.fillRect(90, 0, 100, 6); hCtx.fillRect(90, 334, 100, 6);
-hCtx.fillStyle = "#7d3c98"; hCtx.beginPath(); hCtx.arc(alo.x, alo.y, alo.r, 0, Math.PI * 2); hCtx.fill();
-hCtx.fillStyle = "#e94560"; hCtx.beginPath(); hCtx.arc(player.x, player.y, player.r, 0, Math.PI * 2); hCtx.fill();
-hCtx.fillStyle = "#4a235a"; hCtx.beginPath(); hCtx.arc(puck.x, puck.y, puck.r, 0, Math.PI * 2); hCtx.fill();
-requestAnimationFrame(loopHockey);
+if (rlPos >= 100) {
+rlPos = 0; updateRlUI();
+tryAwardPlayerPoint();
+return;
 }
-loopHockey();
-const cCanvas = document.getElementById('catchCanvas'), cCtx = cCanvas.getContext('2d');
-let pCatchX = 90, aCatchX = 190, heart = { x: 140, y: 0, vy: 3.5 }, pCatch = 0, aCatch = 0;
-function spawnHeart() { heart.x = 25 + Math.random() * 230; heart.y = 0; heart.vy = playerScore < 4 ? 3.5 : 5.5; }
-cCanvas.addEventListener('touchmove', e => { e.preventDefault(); const r = cCanvas.getBoundingClientRect(); pCatchX = Math.max(20, Math.min(260, e.touches[0].clientX - r.left)); }, { passive: false });
-cCanvas.addEventListener('mousemove', e => { const r = cCanvas.getBoundingClientRect(); pCatchX = Math.max(20, Math.min(260, e.clientX - r.left)); });
-function loopCatcher() {
-if (currentGame === 'catcher' && !matchOver) {
-heart.y += heart.vy;
-let aSpd = playerScore < 4 ? 2.6 : 9.5;
-if (aCatchX < heart.x - 4) aCatchX += aSpd; if (aCatchX > heart.x + 4) aCatchX -= aSpd;
-if (heart.y > 285 && heart.y < 315) {
-if (Math.abs(aCatchX - heart.x) < 26 && playerScore >= 4) { aCatch++; spawnHeart(); }
-else if (Math.abs(pCatchX - heart.x) < 26) { pCatch++; spawnHeart(); }
-else if (Math.abs(aCatchX - heart.x) < 26) { aCatch++; spawnHeart(); }
+updateRlUI();
 }
-if (heart.y > 330) spawnHeart();
-if (pCatch >= 5) { pCatch = 0; aCatch = 0; tryAwardPlayerPoint(); }
-else if (aCatch >= 5) { pCatch = 0; aCatch = 0; awardAloPoint(); }
-}
-cCtx.clearRect(0, 0, 280, 330);
-cCtx.font = "14px sans-serif"; cCtx.fillStyle = "#7d3c98";
-cCtx.fillText("Hearts: ❤️ " + pCatch + "/5   🐕 " + aCatch + "/5", 45, 22);
-cCtx.font = "26px sans-serif";
-cCtx.fillText("💖", heart.x - 13, heart.y);
-cCtx.fillText("❤️", pCatchX - 13, 310);
-cCtx.fillText("🐕", aCatchX - 13, 310);
-requestAnimationFrame(loopCatcher);
-}
-loopCatcher();
-let tugPos = 50;
-function updateTugUI() { document.getElementById('tugFill').style.width = tugPos + "%"; }
+/* 3. TAP TUG OF WAR */
+let tugPos = 50, aloRageBoost = 0;
+function updateTugUI() { document.getElementById('tugFill').style.width = Math.max(0, Math.min(100, tugPos)) + "%"; }
 function pullRope() {
 if (matchOver || currentGame !== 'tug') return;
-tugPos += (playerScore < 4 ? 7 : 3);
-if (tugPos >= 100) { tugPos = 50; tryAwardPlayerPoint(); }
+tugPos += (playerScore < 4 ? (aloRageBoost > 0 ? 3.5 : 6.5) : 2.5);
+if (tugPos >= 100) { tugPos = 50; aloRageBoost = 0; tryAwardPlayerPoint(); }
 updateTugUI();
 }
 setInterval(() => {
 if (currentGame === 'tug' && !matchOver) {
-tugPos -= (playerScore < 4 ? 1.8 : 6.5);
-if (tugPos <= 0) { tugPos = 50; awardAloPoint(); }
+if (aloRageBoost <= 0 && Math.random() < 0.08) {
+aloRageBoost = 18;
+document.getElementById('tugStatus').innerText = "Alo 🔥💪";
+}
+if (aloRageBoost > 0) {
+aloRageBoost--;
+if (aloRageBoost === 0) document.getElementById('tugStatus').innerText = "Alo 🐕";
+}
+let pullPower = playerScore >= 4 ? 6.8 : (aloRageBoost > 0 ? 5.2 : 2.4);
+tugPos -= pullPower;
+if (tugPos <= 0) { tugPos = 50; aloRageBoost = 0; awardAloPoint(); }
 updateTugUI();
 }
 }, 100);
+/* 4. PENALTY SHOOTOUT */
 function shootBall(dir) {
 if (matchOver) return;
 const dirs = ['left', 'center', 'right'], posMap = { left: '20%', center: '50%', right: '80%' };
@@ -365,6 +359,28 @@ tryAwardPlayerPoint();
 keeper.style.left = posMap[dir];
 awardAloPoint(true);
 }
+}
+/* 5. I LOVE U MORE (SHE CAN NEVER SCORE!) */
+let pLove = 0, aLove = 0;
+function updateLoveUI() {
+document.getElementById('loveFillP').style.width = Math.min(94, pLove) + "%";
+document.getElementById('loveFillA').style.width = Math.min(100, aLove) + "%";
+}
+function tapLove() {
+if (matchOver || currentGame !== 'love') return;
+pLove += pLove < 75 ? 9 : 1.2;
+aLove += pLove < 75 ? 8.8 : 15;
+if (aLove >= 100) {
+pLove = 0; aLove = 0;
+const loveTaunts = [
+"Impossible! Alo loves Neachi infinitely more 🐕💕",
+"Nice try, my love meter broke the limit ❤️🚀",
+"You can never beat Alo in loving you! 😜💖"
+];
+awardAloPoint();
+if (!matchOver) document.getElementById('taunt').innerText = loveTaunts[Math.floor(Math.random() * loveTaunts.length)];
+}
+updateLoveUI();
 }
  </script>
 </body>
