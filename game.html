@@ -6,30 +6,22 @@
 <title>Beat Alo 🐕</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
-  body { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; background: linear-gradient(180deg, #ffffff 0%, #fcf7fc 40%, #f5d8f5 75%, #e8a8e8 100%); color: #4a235a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; }
-  #mainMenu { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 340px; }
-  .menu-title { font-size: 1.7rem; color: #6c3483; margin-bottom: 6px; text-align: center; }
-  .menu-sub { font-size: 0.9rem; color: #884ea0; margin-bottom: 20px; text-align: center; }
-  .menu-list { display: flex; flex-direction: column; gap: 12px; width: 100%; }
-  .menu-card { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.92); border: 1.5px solid #e2b8e8; padding: 14px 18px; border-radius: 18px; cursor: pointer; }
-  .menu-card:active { transform: scale(0.96); background: #f5eef8; }
-  .menu-card-title { font-size: 1.02rem; font-weight: bold; color: #5b2c6f; }
-  .menu-card-desc { font-size: 0.78rem; color: #884ea0; margin-top: 2px; }
-  .menu-arrow { font-size: 1.2rem; color: #9b59b6; font-weight: bold; }
-  #gameWindow { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 350px; }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 12px; }
-  .back-btn { padding: 8px 14px; border-radius: 14px; border: 1.5px solid #d7bde2; background: #fff; color: #7d3c98; font-weight: bold; font-size: 0.85rem; cursor: pointer; }
-  .game-badge { font-weight: bold; color: #6c3483; font-size: 0.95rem; }
+  body { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; background: linear-gradient(180deg, #ffffff 0%, #fcf7fc 40%, #f5d8f5 75%, #e8a8e8 100%); color: #4a235a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 14px; }
+  .nav-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 12px; background: rgba(255,255,255,0.92); padding: 6px; border-radius: 22px; border: 1.5px solid #e2b8e8; max-width: 355px; }
+  .nav-btn { padding: 7px 11px; border-radius: 16px; border: none; background: transparent; color: #7d3c98; font-weight: bold; font-size: 0.78rem; cursor: pointer; }
+  .nav-btn.active { background: #8e44ad; color: #fff; }
+  h1 { font-size: 1.35rem; margin-bottom: 3px; color: #6c3483; }
+  .subtitle { font-size: 0.82rem; color: #884ea0; margin-bottom: 10px; }
   .scoreboard { display: flex; gap: 35px; background: rgba(255,255,255,0.92); border: 1.5px solid #e2b8e8; padding: 8px 28px; border-radius: 14px; margin-bottom: 10px; font-size: 1rem; font-weight: bold; }
   .score-box span { display: block; font-size: 1.5rem; text-align: center; margin-top: 2px; color: #7d3c98; }
-  #taunt { min-height: 40px; text-align: center; color: #7d3c98; font-size: 0.9rem; margin-bottom: 12px; max-width: 315px; font-style: italic; font-weight: 500; }
-  .game-area { display: none; flex-direction: column; align-items: center; width: 100%; }
-  .game-area.active { display: flex; }
+  #taunt { min-height: 44px; text-align: center; color: #7d3c98; font-size: 0.92rem; margin-bottom: 12px; max-width: 320px; font-style: italic; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+  .game-box { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 340px; }
+  .game-box.active { display: flex; }
+  .card-panel { width: 310px; background: #fff; border: 1.5px solid #e2b8e8; padding: 18px; border-radius: 18px; text-align: center; }
   .rps-arena { display: flex; gap: 25px; align-items: center; justify-content: center; background: #fff; border: 1.5px solid #e2b8e8; padding: 18px 28px; border-radius: 18px; margin-bottom: 16px; font-size: 2.6rem; }
   .rps-btns { display: flex; gap: 12px; }
   .rps-btn { padding: 12px 18px; font-size: 1.6rem; border-radius: 16px; border: 1.5px solid #e2b8e8; background: #fdf6fe; cursor: pointer; }
   .rps-btn:active { transform: scale(0.92); background: #f3dcf6; }
-  .battle-box { width: 310px; background: #fff; border: 1.5px solid #e2b8e8; padding: 18px; border-radius: 18px; text-align: center; }
   .bar-bg { width: 100%; height: 24px; background: #e8daef; border-radius: 12px; overflow: hidden; margin: 12px 0; border: 1.5px solid #d2b4de; }
   .rl-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2ecc71, #8e44ad); transition: width 0.08s; }
   .love-fill-p { height: 100%; width: 0%; background: #e94560; transition: width 0.06s; }
@@ -43,342 +35,340 @@
   .keeper { position: absolute; top: 25px; left: 50%; transform: translateX(-50%); font-size: 2.6rem; transition: left 0.2s ease; }
   .kick-btn { padding: 10px 16px; border-radius: 12px; border: 1.5px solid #e2b8e8; background: #fff; font-size: 1.3rem; cursor: pointer; z-index: 2; }
   .kick-btn:active { transform: scale(0.92); background: #f3dcf6; }
-  .mm-box { width: 315px; background: #fff; border: 1.5px solid #e2b8e8; padding: 14px; border-radius: 18px; text-align: center; }
-  .mm-history { min-height: 115px; max-height: 140px; overflow-y: auto; background: #fdf6fe; border: 1px solid #ead1ee; border-radius: 12px; padding: 8px; margin-bottom: 10px; font-size: 0.85rem; }
+  .mm-history { min-height: 110px; max-height: 135px; overflow-y: auto; background: #fdf6fe; border: 1px solid #ead1ee; border-radius: 12px; padding: 8px; margin-bottom: 10px; font-size: 0.85rem; }
   .mm-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; border-bottom: 1px dashed #e2b8e8; }
   .mm-slots { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
   .mm-slot { width: 44px; height: 44px; border-radius: 12px; border: 2px dashed #9b59b6; background: #fdf6fe; font-size: 1.45rem; display: flex; justify-content: center; align-items: center; }
   .mm-keys { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
   .mm-key { padding: 8px 12px; font-size: 1.35rem; border-radius: 12px; border: 1.5px solid #e2b8e8; background: #fdf6fe; cursor: pointer; }
-  .mm-actions { display: flex; justify-content: center; gap: 10px; }
-  .mm-sub { padding: 8px 16px; border-radius: 14px; border: none; font-weight: bold; font-size: 0.85rem; cursor: pointer; }
+  .mm-sub { padding: 8px 16px; border-radius: 14px; border: none; font-weight: bold; font-size: 0.85rem; cursor: pointer; margin: 0 4px; }
   .main-btn { margin-top: 16px; padding: 11px 28px; border: none; border-radius: 25px; background: #8e44ad; color: #fff; font-size: 0.95rem; font-weight: bold; cursor: pointer; }
 </style>
 </head>
 <body>
+  <div class="nav-bar">
+    <button class="nav-btn active" onclick="selectGame('rps', this)">1. RPS ✊</button>
+    <button class="nav-btn" onclick="selectGame('rlgl', this)">2. Red/Green 🚦</button>
+    <button class="nav-btn" onclick="selectGame('penalty', this)">3. Penalty ⚽</button>
+    <button class="nav-btn" onclick="selectGame('mastermind', this)">4. Code 🔐</button>
+    <button class="nav-btn" onclick="selectGame('love', this)">5. Love U 💕</button>
+  </div>
+  <h1>First to 5 Wins 🐕</h1>
+  <div class="subtitle">Beat Alo to 5 points (if you can)</div>
+  <div class="scoreboard">
+    <div class="score-box">Neachi ❤️<span id="pScore">0</span></div>
+    <div class="score-box">Alo 🐕<span id="aScore">0</span></div>
+  </div>
+  <div id="taunt">First to 5 wins! Pick your move 😉</div>
 
-  <div id="mainMenu">
-    <div class="menu-title">Beat Alo Arcade 🐕</div>
-    <div class="menu-sub">First to 5 points wins! Pick a game:</div>
-    <div class="menu-list">
-      <div class="menu-card" onclick="openGame('rps', '1. Rock Paper Scissors ✊')">
-        <div><div class="menu-card-title">1. Rock Paper Scissors ✊</div><div class="menu-card-desc">Classic showdown against Alo</div></div>
-        <div class="menu-arrow">→</div>
+   <div id="rps" class="game-box active">
+    <div class="rps-arena">
+      <div>❤️<div id="pHand" style="margin-top:6px;">❓</div></div>
+      <div style="font-size:1.1rem; color:#884ea0;">VS</div>
+      <div>🐕<div id="aHand" style="margin-top:6px;">❓</div></div>
+    </div>
+    <div class="rps-btns">
+      <button class="rps-btn" onclick="playRPS('✊')">✊</button>
+      <button class="rps-btn" onclick="playRPS('✋')">✋</button>
+      <button class="rps-btn" onclick="playRPS('✌️')">✌️</button>
+    </div>
+  </div>
+
+  <div id="rlgl" class="game-box">
+    <div class="card-panel">
+      <div class="rl-light rl-green" id="rlLight">🟢 GREEN LIGHT! RUN!</div>
+      <div style="font-size:0.85rem; color:#7d3c98;" id="rlAlo">🐕 Alo is looking away...</div>
+      <div class="bar-bg"><div class="rl-fill" id="rlFill"></div></div>
+      <button class="tap-btn" onclick="runStep()">TAP TO RUN! 🏃‍♀️</button>
+    </div>
+  </div>
+
+  <div id="penalty" class="game-box">
+    <div class="goal-box">
+      <div class="keeper" id="keeper">🐕</div>
+      <button class="kick-btn" onclick="shootBall('left')">⬅️ ⚽</button>
+      <button class="kick-btn" onclick="shootBall('center')">⬆️ ⚽</button>
+      <button class="kick-btn" onclick="shootBall('right')">➡️ ⚽</button>
+    </div>
+    <div style="font-size:0.82rem; color:#884ea0; margin-top:8px;">Pick a corner to shoot past Alo!</div>
+  </div>
+
+   <div id="mastermind" class="game-box">
+    <div class="card-panel">
+      <div style="font-size:0.82rem; font-weight:bold; color:#7d3c98; margin-bottom:6px;" id="mmTries">Crack 3-emoji code (5 tries left)</div>
+      <div class="mm-history" id="mmHistory">Pick 3 emojis below & tap Guess!</div>
+      <div class="mm-slots">
+        <div class="mm-slot" id="slot0">?</div>
+        <div class="mm-slot" id="slot1">?</div>
+        <div class="mm-slot" id="slot2">?</div>
       </div>
-      <div class="menu-card" onclick="openGame('rlgl', '2. Red Light, Green Light 🚦')">
-        <div><div class="menu-card-title">2. Red Light, Green Light 🚦</div><div class="menu-card-desc">Run when green, freeze when Alo looks!</div></div>
-        <div class="menu-arrow">→</div>
+      <div class="mm-keys">
+        <button class="mm-key" onclick="pickMM('💖')">💖</button>
+        <button class="mm-key" onclick="pickMM('💜')">💜</button>
+        <button class="mm-key" onclick="pickMM('✨')">✨</button>
+        <button class="mm-key" onclick="pickMM('🐕')">🐕</button>
       </div>
-      <div class="menu-card" onclick="openGame('penalty', '3. Penalty Shootout ⚽')">
-        <div><div class="menu-card-title">3. Penalty Shootout ⚽</div><div class="menu-card-desc">Kick past Goalkeeper Alo</div></div>
-        <div class="menu-arrow">→</div>
-      </div>
-      <div class="menu-card" onclick="openGame('mastermind', '4. Mastermind Code 🔐')">
-        <div><div class="menu-card-title">4. Mastermind Code 🔐</div><div class="menu-card-desc">Brain puzzle: crack Alo's 3-emoji secret!</div></div>
-        <div class="menu-arrow">→</div>
-      </div>
-      <div class="menu-card" onclick="openGame('love', '5. I Love U More 💕')">
-        <div><div class="menu-card-title">5. I Love U More 💕</div><div class="menu-card-desc">Fast tap battle: who loves who more?</div></div>
-        <div class="menu-arrow">→</div>
+      <div>
+        <button class="mm-sub" style="background:#e8daef; color:#5b2c6f;" onclick="clearMM()">Clear</button>
+        <button class="mm-sub" style="background:#8e44ad; color:#fff;" onclick="submitMM()">Guess Code</button>
       </div>
     </div>
   </div>
 
-  <div id="gameWindow">
-    <div class="top-bar">
-      <button class="back-btn" onclick="backToMenu()">← Menu</button>
-      <div class="game-badge" id="gameTitle">Game</div>
+  <div id="love" class="game-box">
+    <div class="card-panel">
+      <div style="font-size:0.85rem; font-weight:bold; color:#e94560;">Neachi's Love ❤️</div>
+      <div class="bar-bg" style="margin:6px 0 12px;"><div class="love-fill-p" id="loveFillP"></div></div>
+      <div style="font-size:0.85rem; font-weight:bold; color:#8e44ad;">Alo's Love 🐕</div>
+      <div class="bar-bg" style="margin:6px 0 14px;"><div class="love-fill-a" id="loveFillA"></div></div>
+      <button class="tap-btn" onclick="tapLove()">I LOVE U MORE! 💕</button>
     </div>
+  </div>
 
-    <div class="scoreboard">
-      <div class="score-box">Neachi ❤️<span id="pScore">0</span></div>
-      <div class="score-box">Alo 🐕<span id="aScore">0</span></div>
-    </div>
-    <div id="taunt">First to 5 wins! Good luck 😉</div>
+  <button class="main-btn" id="restartBtn" style="display:none;" onclick="resetMatch()">Play Again</button>
 
-    <div id="rps" class="game-area">
-      <div class="rps-arena">
-        <div>❤️<div id="pHand" style="margin-top:6px;">❓</div></div>
-        <div style="font-size:1.1rem; color:#884ea0;">VS</div>
-        <div>🐕<div id="aHand" style="margin-top:6px;">❓</div></div>
-      </div>
-      <div class="rps-btns">
-        <button class="rps-btn" onclick="playRPS('✊')">✊</button>
-        <button class="rps-btn" onclick="playRPS('✋')">✋</button>
-        <button class="rps-btn" onclick="playRPS('✌️')">✌️</button>
-      </div>
-    </div>
+<script>
+  let currentGame = 'rps', playerScore = 0, aloScore = 0, matchOver = false;
 
-    <div id="rlgl" class="game-area">
-      <div class="battle-box">
-        <div class="rl-light rl-green" id="rlLight">🟢 GREEN LIGHT! RUN!</div>
-        <div style="font-size:0.85rem; color:#7d3c98;" id="rlAlo">🐕 Alo is looking away...</div>
-        <div class="bar-bg"><div class="rl-fill" id="rlFill"></div></div>
-        <button class="tap-btn" onclick="runStep()">TAP TO RUN! 🏃‍♀️</button>
-      </div>
-    </div>
+  const sheScoredLines = [
+    "pinag bibigyan lang kita e", "ang swerte mo namannn", "wait ang lagg",
+    "madaya ka ah", "kawawa ka kasi", "ulit pinag bigyan lang kita ee",
+    "chamba lang yannn", "di na yon mauulit no", "lugi ako", "madayaaaa",
+    "chitir ka ah", "last mo na yan neachi ko", "swerte mo talagaa",
+    "woww chamba ulit", "nakapikit kasi ako e", "partida no hands", "nag aadapt pakoo"
+  ];
 
-    <div id="penalty" class="game-area">
-      <div class="goal-box">
-        <div class="keeper" id="keeper">🐕</div>
-        <button class="kick-btn" onclick="shootBall('left')">⬅️ ⚽</button>
-        <button class="kick-btn" onclick="shootBall('center')">⬆️ ⚽</button>
-        <button class="kick-btn" onclick="shootBall('right')">➡️ ⚽</button>
-      </div>
-      <div style="font-size:0.82rem; color:#884ea0; margin-top:8px;">Pick a corner to shoot past Alo!</div>
-    </div>
+  const aloScoredLines = [
+    "ano naaa", "hindi moko kaya", "mahina kapa BWHAHAHAHAHWHWA",
+    "pinascore lang kita kanina e", "kala mo ah", "umiscore ka naman neachi ko",
+    "naka pikit pako nyan", "di na kita papa scorein", "dika na makaka score BWHAHAHAHAH",
+    "BWHAHAWHHAHAHAHA", "ano yon BWHAHAHAHAHA", "practice kapa baby",
+    "lakas ko no", "mahina BWHAHAHAHHHAH", "paa ko pa gamit ko nyan"
+  ];
 
-    <div id="mastermind" class="game-area">
-      <div class="mm-box">
-        <div style="font-size:0.82rem; font-weight:bold; color:#7d3c98; margin-bottom:6px;" id="mmTries">Crack 3-emoji code (5 tries left)</div>
-        <div class="mm-history" id="mmHistory">Pick 3 emojis below & tap Guess!</div>
-        <div class="mm-slots">
-          <div class="mm-slot" id="slot0">?</div>
-?
-?
+  const loveLines = [
+    "iloveualwayss neachi koo", "iloveuu bigbangg", "iloveumore than u do",
+    "iloveusomuch neachi ko", "iloveumoree babyy", "dimoko malalamangan",
+    "wala pa ata sa kalahati yang love mo", "iloveusosomuchmoree", "iloveusomuchmore",
+    "dagdagan mo pa yan pero dimoko malalamangan", "ang unti naman ng love mo",
+    "mas mahal kitaaa", "mahal na mahal kita neachi ko"
+  ];
 
+  function pickLine(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
-💖
-💜
-✨
-🐕
+   function selectGame(game, btn) {
+    currentGame = game;
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.game-box').forEach(g => g.classList.remove('active'));
+    document.getElementById(game).classList.add('active');
+    resetMatch();
+  }
 
+  function resetMatch() {
+    playerScore = 0; aloScore = 0; matchOver = false;
+    document.getElementById('pScore').innerText = "0";
+    document.getElementById('aScore').innerText = "0";
+    document.getElementById('restartBtn').style.display = "none";
+    document.getElementById('pHand').innerText = "❓";
+    document.getElementById('aHand').innerText = "❓";
+    document.getElementById('keeper').style.left = "50%";
+    pLove = 0; aLove = 0; updateLoveUI();
+    clearTimeout(rlTimer); rlTimer = null;
+    rlPos = 0; isRedLight = false; setLight(false); updateRlUI();
+    initMM();
+    const hints = {
+      rps: "Pick Rock, Paper, or Scissors! 😉",
+      rlgl: "Tap on GREEN! Freeze on RED! 🚦",
+      penalty: "Tap Left, Center, or Right to shoot! ⚽",
+      mastermind: "Guess Alo's 3-emoji secret code! 🔐",
+      love: "Tap super fast to prove who loves who more! 💕"
+    };
+    document.getElementById('taunt').innerText = hints[currentGame];
+  }
 
-Clear
-Guess Code
+  function tryAwardPlayerPoint() {
+    if (playerScore < 4) {
+      playerScore++;
+      document.getElementById('pScore').innerText = playerScore;
+      document.getElementById('taunt').innerText = playerScore === 4 ? "last mo na yan neachi ko" : pickLine(sheScoredLines);
+      return true;
+    } else if (Math.random() < 0.00001) {
+      playerScore++;
+      document.getElementById('pScore').innerText = playerScore;
+      matchOver = true;
+      document.getElementById('taunt').innerText = "NO WAY!! 0.001% chamba!! You won 5-" + aloScore + "!! 🏆❤️";
+      document.getElementById('restartBtn').style.display = "inline-block";
+      return true;
+    } else {
+      awardAloPoint(true);
+      return false;
+    }
+  }
 
+  function awardAloPoint(blockedAtFour = false) {
+    aloScore++;
+    document.getElementById('aScore').innerText = aloScore;
+    if (aloScore >= 5) {
+      matchOver = true;
+      document.getElementById('taunt').innerText = currentGame === 'love'
+        ? "5 - 0!! mahal na mahal kita neachi ko 💕🐕"
+        : "5 - " + playerScore + "!! hindi moko kaya BWHAHAHAHAHWHWA 🐕❤️";
+      document.getElementById('restartBtn').style.display = "inline-block";
+    } else if (currentGame === 'love') {
+      document.getElementById('taunt').innerText = pickLine(loveLines);
+    } else if (blockedAtFour) {
+      document.getElementById('taunt').innerText = Math.random() < 0.5 ? "di na kita papa scorein" : "dika na makaka score BWHAHAHAHAH";
+    } else {
+      document.getElementById('taunt').innerText = pickLine(aloScoredLines);
+    }
+  }
 
-Neachi's Love ❤️
+  function playRPS(pChoice) {
+    if (matchOver) return;
+    const beats = { '✊': '✌️', '✋': '✊', '✌️': '✋' };
+    const losesTo = { '✊': '✋', '✋': '✌️', '✌️': '✊' };
+    const all = ['✊', '✋', '✌️'];
+    document.getElementById('pHand').innerText = pChoice;
+    if (playerScore < 4) {
+      const aChoice = all[Math.floor(Math.random() * 3)];
+      document.getElementById('aHand').innerText = aChoice;
+      if (pChoice === aChoice) document.getElementById('taunt').innerText = "Tie! Isa pa 👀";
+      else if (beats[pChoice] === aChoice) tryAwardPlayerPoint();
+      else awardAloPoint();
+    } else if (Math.random() < 0.00001) {
+      document.getElementById('aHand').innerText = beats[pChoice];
+      tryAwardPlayerPoint();
+    } else {
+      document.getElementById('aHand').innerText = losesTo[pChoice];
+      awardAloPoint(true);
+    }
+  }
 
-Alo's Love 🐕
+  let rlPos = 0, isRedLight = false, rlTimer = null;
+  function updateRlUI() { document.getElementById('rlFill').style.width = Math.min(100, rlPos) + "%"; }
+  function setLight(red) {
+    isRedLight = red;
+    const lightEl = document.getElementById('rlLight'), aloEl = document.getElementById('rlAlo');
+    if (red) {
+      lightEl.className = "rl-light rl-red"; lightEl.innerText = "🔴 RED LIGHT! FREEZE!";
+      aloEl.innerText = "🐕👀 Alo is watching you!";
+    } else {
+      lightEl.className = "rl-light rl-green"; lightEl.innerText = "🟢 GREEN LIGHT! RUN!";
+      aloEl.innerText = "🐕 Alo is looking away...";
+    }
+  }
+  function scheduleLight() {
+    clearTimeout(rlTimer);
+    if (currentGame !== 'rlgl' || matchOver) return;
+    let delay = isRedLight ? (1000 + Math.random() * 900) : (1100 + Math.random() * 1400);
+    rlTimer = setTimeout(() => {
+      if (currentGame !== 'rlgl' || matchOver) return;
+      setLight(!isRedLight); scheduleLight();
+    }, delay);
+  }
+  function runStep() {
+    if (matchOver || currentGame !== 'rlgl') return;
+    if (!rlTimer) scheduleLight();
+    if (isRedLight) { rlPos = 0; updateRlUI(); awardAloPoint(); return; }
+    rlPos += 11;
+    if (playerScore >= 4 && rlPos >= 88 && Math.random() >= 0.00001) {
+      setLight(true); rlPos = 0; updateRlUI(); awardAloPoint(true); scheduleLight(); return;
+    }
+    if (rlPos >= 100) { rlPos = 0; updateRlUI(); tryAwardPlayerPoint(); return; }
+    updateRlUI();
+  }
 
-I LOVE U MORE! 💕
+  function shootBall(dir) {
+    if (matchOver) return;
+    const dirs = ['left', 'center', 'right'], posMap = { left: '20%', center: '50%', right: '80%' };
+    const keeper = document.getElementById('keeper');
+    if (playerScore < 4) {
+      const dive = dirs[Math.floor(Math.random() * 3)];
+      keeper.style.left = posMap[dive];
+      if (dir !== dive) tryAwardPlayerPoint(); else awardAloPoint();
+    } else if (Math.random() < 0.00001) {
+      keeper.style.left = posMap[dirs.find(d => d !== dir)];
+      tryAwardPlayerPoint();
+    } else {
+      keeper.style.left = posMap[dir];
+      awardAloPoint(true);
+    }
+  }
 
-Play Again
-let currentGame = '', playerScore = 0, aloScore = 0, matchOver = false;
-const rageTaunts = [
-"OOPS! Too slow, Alo stole your 5th point 🐕",
-"SO CLOSE TO 5! Nice try though 😂",
-"You really thought I'd let you hit 5? 💀",
-"4 points is your limit baby! My turn now 😜",
-"Alo comeback mode activated! 🐕🔥"
-];
-function openGame(game, title) {
-currentGame = game;
-document.getElementById('mainMenu').style.display = 'none';
-document.getElementById('gameWindow').style.display = 'flex';
-document.getElementById('gameTitle').innerText = title;
-document.querySelectorAll('.game-area').forEach(a => a.classList.remove('active'));
-document.getElementById(game).classList.add('active');
-resetMatch();
-}
-function backToMenu() {
-clearTimeout(rlTimer); rlTimer = null; currentGame = '';
-document.getElementById('gameWindow').style.display = 'none';
-document.getElementById('mainMenu').style.display = 'flex';
-}
-function resetMatch() {
-playerScore = 0; aloScore = 0; matchOver = false;
-updateScoreUI();
-document.getElementById('restartBtn').style.display = "none";
-document.getElementById('pHand').innerText = "❓";
-document.getElementById('aHand').innerText = "❓";
-document.getElementById('keeper').style.left = "50%";
-pLove = 0; aLove = 0; updateLoveUI();
-clearTimeout(rlTimer); rlTimer = null;
-rlPos = 0; isRedLight = false; setLight(false); updateRlUI();
-initMM();
-const hints = {
-rps: "Pick Rock, Paper, or Scissors! 😉",
-rlgl: "Tap on GREEN! Freeze on RED! 🚦",
-penalty: "Tap Left, Center, or Right to shoot! ⚽",
-mastermind: "Guess Alo's 3-emoji secret code! 🔐",
-love: "Tap super fast to prove who loves who more! 💕"
-};
-document.getElementById('taunt').innerText = hints[currentGame] || "First to 5 wins!";
-}
-function updateScoreUI() {
-document.getElementById('pScore').innerText = playerScore;
-document.getElementById('aScore').innerText = aloScore;
-}
-function tryAwardPlayerPoint() {
-if (playerScore < 4) {
-playerScore++; updateScoreUI();
-document.getElementById('taunt').innerText = playerScore === 4
-? "4 points!! Just ONE more win to beat Alo! 😱❤️"
-: "Nice point! Alo is letting you win rn 😉";
-return true;
-} else if (Math.random() < 0.00001) {
-playerScore++; updateScoreUI(); matchOver = true;
-document.getElementById('taunt').innerText = "NO WAY!! You hit the 0.001% odds and won 5-" + aloScore + "!! 🏆❤️";
-document.getElementById('restartBtn').style.display = "inline-block";
-return true;
-} else {
-awardAloPoint(true);
-return false;
-}
-}
-function awardAloPoint(wasStolen = false) {
-aloScore++; updateScoreUI();
-if (aloScore >= 5) {
-matchOver = true;
-document.getElementById('taunt').innerText = currentGame === 'love'
-? "5 - 0!! Alo ALWAYS loves Neachi more!! Happy New Year baby 🐕💕"
-: "5 - " + playerScore + " COMEBACK!! Alo wins! Happy New Year baby 🐕❤️";
-document.getElementById('restartBtn').style.display = "inline-block";
-} else if (wasStolen || playerScore >= 4) {
-document.getElementById('taunt').innerText = rageTaunts[Math.floor(Math.random() * rageTaunts.length)];
-} else {
-document.getElementById('taunt').innerText = "Alo gets a point! 🐕";
-}
-}
-function playRPS(pChoice) {
-if (matchOver) return;
-const beats = { '✊': '✌️', '✋': '✊', '✌️': '✋' };
-const losesTo = { '✊': '✋', '✋': '✌️', '✌️': '✊' };
-const all = ['✊', '✋', '✌️'];
-document.getElementById('pHand').innerText = pChoice;
-if (playerScore < 4) {
-const aChoice = all[Math.floor(Math.random() * 3)];
-document.getElementById('aHand').innerText = aChoice;
-if (pChoice === aChoice) document.getElementById('taunt').innerText = "Tie! Go again 👀";
-else if (beats[pChoice] === aChoice) tryAwardPlayerPoint();
-else awardAloPoint();
-} else if (Math.random() < 0.00001) {
-document.getElementById('aHand').innerText = beats[pChoice];
-tryAwardPlayerPoint();
-} else {
-document.getElementById('aHand').innerText = losesTo[pChoice];
-awardAloPoint(true);
-}
-}
-let rlPos = 0, isRedLight = false, rlTimer = null;
-function updateRlUI() { document.getElementById('rlFill').style.width = Math.min(100, rlPos) + "%"; }
-function setLight(red) {
-isRedLight = red;
-const lightEl = document.getElementById('rlLight'), aloEl = document.getElementById('rlAlo');
-if (red) {
-lightEl.className = "rl-light rl-red"; lightEl.innerText = "🔴 RED LIGHT! FREEZE!";
-aloEl.innerText = "🐕👀 Alo is watching you!";
-} else {
-lightEl.className = "rl-light rl-green"; lightEl.innerText = "🟢 GREEN LIGHT! RUN!";
-aloEl.innerText = "🐕 Alo is looking away...";
-}
-}
-function scheduleLight() {
-clearTimeout(rlTimer);
-if (currentGame !== 'rlgl' || matchOver) return;
-let delay = isRedLight ? (1000 + Math.random() * 900) : (1100 + Math.random() * 1400);
-rlTimer = setTimeout(() => {
-if (currentGame !== 'rlgl' || matchOver) return;
-setLight(!isRedLight); scheduleLight();
-}, delay);
-}
-function runStep() {
-if (matchOver || currentGame !== 'rlgl') return;
-if (!rlTimer) scheduleLight();
-if (isRedLight) { rlPos = 0; updateRlUI(); awardAloPoint(); return; }
-rlPos += 11;
-if (playerScore >= 4 && rlPos >= 88 && Math.random() >= 0.00001) {
-setLight(true); rlPos = 0; updateRlUI(); awardAloPoint(true); scheduleLight(); return;
-}
-if (rlPos >= 100) { rlPos = 0; updateRlUI(); tryAwardPlayerPoint(); return; }
-updateRlUI();
-}
-function shootBall(dir) {
-if (matchOver) return;
-const dirs = ['left', 'center', 'right'], posMap = { left: '20%', center: '50%', right: '80%' };
-const keeper = document.getElementById('keeper');
-if (playerScore < 4) {
-const dive = dirs[Math.floor(Math.random() * 3)];
-keeper.style.left = posMap[dive];
-if (dir !== dive) tryAwardPlayerPoint(); else awardAloPoint();
-} else if (Math.random() < 0.00001) {
-keeper.style.left = posMap[dirs.find(d => d !== dir)];
-tryAwardPlayerPoint();
-} else {
-keeper.style.left = posMap[dir];
-awardAloPoint(true);
-}
-}
-const mmPool = ['💖', '💜', '✨', '🐕'];
-let mmSecret = [], mmGuess = [], mmAttempts = 5;
-function initMM() {
-mmSecret = [mmPool[Math.floor(Math.random()*4)], mmPool[Math.floor(Math.random()*4)], mmPool[Math.floor(Math.random()*4)]];
-mmGuess = []; mmAttempts = 5;
-document.getElementById('mmHistory').innerHTML = 'Pick 3 emojis below & tap Guess!';
-document.getElementById('mmTries').innerText = "Crack 3-emoji code (5 tries left)";
-renderMMSlots();
-}
-function renderMMSlots() {
-for (let i = 0; i < 3; i++) document.getElementById('slot' + i).innerText = mmGuess[i] || "?";
-}
-function pickMM(emoji) {
-if (matchOver || mmGuess.length >= 3) return;
-mmGuess.push(emoji); renderMMSlots();
-}
-function clearMM() {
-if (matchOver) return;
-mmGuess = []; renderMMSlots();
-}
-function submitMM() {
-if (matchOver || mmGuess.length < 3) return;
-if (mmAttempts === 5) document.getElementById('mmHistory').innerHTML = '';
-if (playerScore >= 4 && mmGuess.join('') === mmSecret.join('') && Math.random() >= 0.00001) {
-mmSecret[2] = mmPool.find(e => e !== mmGuess[2]);
-}
-let exact = 0, misplaced = 0, secCopy = [...mmSecret], guessCopy = [...mmGuess];
-for (let i = 0; i < 3; i++) {
-if (guessCopy[i] === secCopy[i]) { exact++; secCopy[i] = null; guessCopy[i] = null; }
-}
-for (let i = 0; i < 3; i++) {
-if (guessCopy[i] !== null) {
-let foundIdx = secCopy.indexOf(guessCopy[i]);
-if (foundIdx !== -1) { misplaced++; secCopy[foundIdx] = null; }
-}
-}
-const hist = document.getElementById('mmHistory'), row = document.createElement('div');
-row.className = 'mm-row';
-row.innerHTML = <span>${mmGuess.join(' ')}</span><span>✅ ${exact} Exact | 🔄 ${misplaced} Moved</span>;
-hist.prepend(row);
-mmGuess = []; renderMMSlots();
-if (exact === 3) {
-tryAwardPlayerPoint();
-if (!matchOver) setTimeout(initMM, 700);
-return;
-}
-mmAttempts--;
-if (mmAttempts <= 0) {
-awardAloPoint(playerScore >= 4);
-if (!matchOver) {
-document.getElementById('mmTries').innerText = "Code was: " + mmSecret.join(' ');
-setTimeout(initMM, 1200);
-}
-} else {
-document.getElementById('mmTries').innerText = Crack 3-emoji code (${mmAttempts} tries left);
-}
-}
-let pLove = 0, aLove = 0;
-function updateLoveUI() {
-document.getElementById('loveFillP').style.width = Math.min(94, pLove) + "%";
-document.getElementById('loveFillA').style.width = Math.min(100, aLove) + "%";
-}
-function tapLove() {
-if (matchOver || currentGame !== 'love') return;
-pLove += pLove < 75 ? 9 : 1.2;
-aLove += pLove < 75 ? 8.8 : 15;
-if (aLove >= 100) {
-pLove = 0; aLove = 0;
-const loveTaunts = [
-"Impossible! Alo loves Neachi infinitely more 🐕💕",
-"Nice try, my love meter broke the limit ❤️🚀",
-"You can never beat Alo in loving you! 😜💖"
-];
-awardAloPoint();
-if (!matchOver) document.getElementById('taunt').innerText = loveTaunts[Math.floor(Math.random() * loveTaunts.length)];
-}
-updateLoveUI();
-}
- </script>
+   const mmPool = ['💖', '💜', '✨', '🐕'];
+  let mmSecret = [], mmGuess = [], mmAttempts = 5;
+  function initMM() {
+    mmSecret = [mmPool[Math.floor(Math.random()*4)], mmPool[Math.floor(Math.random()*4)], mmPool[Math.floor(Math.random()*4)]];
+    mmGuess = []; mmAttempts = 5;
+    document.getElementById('mmHistory').innerHTML = 'Pick 3 emojis below & tap Guess!';
+    document.getElementById('mmTries').innerText = "Crack 3-emoji code (5 tries left)";
+    renderMMSlots();
+  }
+  function renderMMSlots() {
+    for (let i = 0; i < 3; i++) document.getElementById('slot' + i).innerText = mmGuess[i] || "?";
+  }
+  function pickMM(emoji) {
+    if (matchOver || mmGuess.length >= 3) return;
+    mmGuess.push(emoji); renderMMSlots();
+  }
+  function clearMM() {
+    if (matchOver) return;
+    mmGuess = []; renderMMSlots();
+  }
+  function submitMM() {
+    if (matchOver || mmGuess.length < 3) return;
+    if (mmAttempts === 5) document.getElementById('mmHistory').innerHTML = '';
+    if (playerScore >= 4 && mmGuess.join('') === mmSecret.join('') && Math.random() >= 0.00001) {
+      mmSecret[2] = mmPool.find(e => e !== mmGuess[2]);
+    }
+    let exact = 0, misplaced = 0, secCopy = [...mmSecret], guessCopy = [...mmGuess];
+    for (let i = 0; i < 3; i++) {
+      if (guessCopy[i] === secCopy[i]) { exact++; secCopy[i] = null; guessCopy[i] = null; }
+    }
+    for (let i = 0; i < 3; i++) {
+      if (guessCopy[i] !== null) {
+        let foundIdx = secCopy.indexOf(guessCopy[i]);
+        if (foundIdx !== -1) { misplaced++; secCopy[foundIdx] = null; }
+      }
+    }
+    const hist = document.getElementById('mmHistory'), row = document.createElement('div');
+    row.className = 'mm-row';
+    row.innerHTML = `<span>${mmGuess.join(' ')}</span><span>✅ ${exact} Exact | 🔄 ${misplaced} Moved</span>`;
+    hist.prepend(row);
+    mmGuess = []; renderMMSlots();
+    if (exact === 3) {
+      tryAwardPlayerPoint();
+      if (!matchOver) setTimeout(initMM, 700);
+      return;
+    }
+    mmAttempts--;
+    if (mmAttempts <= 0) {
+      awardAloPoint(playerScore >= 4);
+      if (!matchOver) {
+        document.getElementById('mmTries').innerText = "Code was: " + mmSecret.join(' ');
+        setTimeout(initMM, 1200);
+      }
+    } else {
+      document.getElementById('mmTries').innerText = `Crack 3-emoji code (${mmAttempts} tries left)`;
+    }
+  }
+
+  let pLove = 0, aLove = 0;
+  function updateLoveUI() {
+    document.getElementById('loveFillP').style.width = Math.min(94, pLove) + "%";
+    document.getElementById('loveFillA').style.width = Math.min(100, aLove) + "%";
+  }
+  function tapLove() {
+    if (matchOver || currentGame !== 'love') return;
+    pLove += pLove < 75 ? 9 : 1.2;
+    aLove += pLove < 75 ? 8.8 : 15;
+    if (aLove >= 100) {
+      pLove = 0; aLove = 0;
+      awardAloPoint();
+    }
+    updateLoveUI();
+  }
+</script>
 </body>
 </html>
